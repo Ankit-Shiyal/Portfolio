@@ -27,6 +27,16 @@ export default function ProjectCard({ project, index = 0 }) {
             >
               <Icon name="github" className="icon-xs" /> GitHub
             </a>
+            {project.backendGithub ? (
+              <a
+                href={project.backendGithub}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-link"
+              >
+                <Icon name="server" className="icon-xs" /> Backend
+              </a>
+            ) : null}
             {project.live ? (
               <a
                 href={project.live}
@@ -35,6 +45,16 @@ export default function ProjectCard({ project, index = 0 }) {
                 className="project-link"
               >
                 <Icon name="external-link" className="icon-xs" /> Live Demo
+              </a>
+            ) : null}
+            {project.video ? (
+              <a
+                href={project.video}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-link"
+              >
+                <Icon name="play-circle" className="icon-xs" /> Video Demo
               </a>
             ) : null}
           </div>

@@ -29,6 +29,30 @@ export const PROJECTS = [
     gradient: 'g-ge',
   },
   {
+    title: 'Blog Management System',
+    desc: 'A full-stack Blog Management System built with React and Node.js/Express. Users can register, log in with JWT authentication, create blogs with Cloudinary image uploads, search by title, filter by category, and edit or delete their own posts.',
+    tech: [
+      'React.js',
+      'Vite',
+      'Bootstrap',
+      'Context API',
+      'Axios',
+      'Formik & Yup',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'Cloudinary',
+    ],
+    category: 'full-stack',
+    github:
+      'https://github.com/Ankit-Shiyal/React_Revision/tree/main/Blog_Project',
+    backendGithub:
+      'https://github.com/Ankit-Shiyal/practice-node.js/tree/main/BlogProject',
+    live: 'https://react-revision-5hzd.vercel.app/',
+    
+    gradient: 'g-vi',
+  },
+  {
     title: 'Food Ordering API',
     desc: 'REST API for a food ordering application built using Node.js and Express.',
     tech: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'REST API'],
@@ -68,4 +92,4 @@ export const PROJECTS = [
   },
 ];
 
-export const PROJECT_CATEGORIES = ['all', 'frontend', 'backend'];
+export const PROJECT_CATEGORIES = ['all', 'frontend', 'backend', 'full-stack'];
