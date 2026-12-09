@@ -7,7 +7,7 @@ export default function ProjectCard({ project, index = 0 }) {
         className="project-card"
         style={{ animationDelay: `${index * 0.05}s` }}
       >
-        <div className={`project-topline ${project.gradient}`}></div>
+        <div className="project-topline"></div>
         <div className="project-body">
           <h3 className="project-title">{project.title}</h3>
           <p className="project-desc line-clamp-2">{project.desc}</p>
@@ -19,6 +19,16 @@ export default function ProjectCard({ project, index = 0 }) {
             ))}
           </div>
           <div className="project-links">
+            {project.live ? (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-link project-link-primary"
+              >
+                <Icon name="external-link" className="icon-xs" /> Live Demo
+              </a>
+            ) : null}
             <a
               href={project.github}
               target="_blank"
@@ -35,16 +45,6 @@ export default function ProjectCard({ project, index = 0 }) {
                 className="project-link"
               >
                 <Icon name="server" className="icon-xs" /> Backend
-              </a>
-            ) : null}
-            {project.live ? (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-link"
-              >
-                <Icon name="external-link" className="icon-xs" /> Live Demo
               </a>
             ) : null}
             {project.video ? (

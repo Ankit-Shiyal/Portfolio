@@ -49,6 +49,8 @@ const SKILL_CATEGORIES = [
       { name: 'GitHub Copilot', icon: 'zap', level: 80 },
       { name: 'Claude', icon: 'cpu', level: 75 },
       { name: 'OpenCode', icon: 'terminal', level: 70 },
+      { name: 'Gemini', icon: 'star', level: 85 },
+      { name: 'Antigravity', icon: 'aperture', level: 85 },
     ],
   },
   {

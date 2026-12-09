@@ -72,24 +72,6 @@ export const PROJECTS = [
     live: '',
     gradient: 'g-or',
   },
-  {
-    title: 'Blog Management API',
-    desc: 'Blog management REST API with authentication, image uploads and validation.',
-    tech: [
-      'Node.js',
-      'Express.js',
-      'MongoDB',
-      'JWT',
-      'Cloudinary',
-      'Multer',
-      'Joi',
-    ],
-    category: 'backend',
-    github:
-      'https://github.com/Ankit-Shiyal/practice-node.js/tree/main/BlogProject',
-    live: '',
-    gradient: 'g-pp',
-  },
 ];
 
 export const PROJECT_CATEGORIES = ['all', 'frontend', 'backend', 'full-stack'];

@@ -1,17 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
 import Icon from './Icon';
+import { NAV_LINKS } from '../data/navigation';
 
-const NAV_LINKS = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/about', label: 'About' },
-  { to: '/skills', label: 'Skills' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/education', label: 'Education' },
-  { to: '/contact', label: 'Contact' },
-];
-
-export default function Header() {
+export default function Header({ activeSection = 'home', onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -22,10 +13,15 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const desktopLinkClass = ({ isActive }) =>
-    `nav-link-custom${isActive ? ' active' : ''}`;
-  const mobileLinkClass = ({ isActive }) =>
-    `nav-link-mobile${isActive ? ' active' : ''}`;
+  const handleLinkClick = (id) => {
+    setOpen(false);
+    if (onNavigate) onNavigate(id);
+  };
+
+  const desktopLinkClass = (id) =>
+    `nav-link-custom${activeSection === id ? ' active' : ''}`;
+  const mobileLinkClass = (id) =>
+    `nav-link-mobile${activeSection === id ? ' active' : ''}`;
 
   return (
     <header>
@@ -38,20 +34,25 @@ export default function Header() {
       >
         <div className="site-container">
           <div className="navbar-inner">
-            <Link to="/" className="nav-logo gradient-text">
+            <a
+              href="#home"
+              className="nav-logo gradient-text"
+              onClick={() => handleLinkClick('home')}
+            >
               {'<AS />'}
-            </Link>
+            </a>
 
             <div className="nav-desktop">
               {NAV_LINKS.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  end={link.end}
-                  className={desktopLinkClass}
+                <a
+                  key={link.id}
+                  href={link.href}
+                  className={desktopLinkClass(link.id)}
+                  aria-current={activeSection === link.id ? 'page' : undefined}
+                  onClick={() => handleLinkClick(link.id)}
                 >
                   {link.label}
-                </NavLink>
+                </a>
               ))}
             </div>
 
@@ -73,15 +74,15 @@ export default function Header() {
         <div className="nav-mobile" id="nav-mobile">
           <div className="nav-mobile-inner">
             {NAV_LINKS.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.end}
-                className={mobileLinkClass}
-                onClick={() => setOpen(false)}
+              <a
+                key={link.id}
+                href={link.href}
+                className={mobileLinkClass(link.id)}
+                aria-current={activeSection === link.id ? 'page' : undefined}
+                onClick={() => handleLinkClick(link.id)}
               >
                 {link.label}
-              </NavLink>
+              </a>
             ))}
           </div>
         </div>

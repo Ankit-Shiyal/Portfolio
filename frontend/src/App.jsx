@@ -1,25 +1,68 @@
-import { useEffect } from 'react';
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  useLocation,
-} from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import About from './pages/About';
-import Skills from './pages/Skills';
-import Projects from './pages/Projects';
-import Education from './pages/Education';
-import Contact from './pages/Contact';
+import { NAV_LINKS } from './data/navigation';
 
-function PageContent() {
-  const location = useLocation();
+const SECTION_IDS = NAV_LINKS.map((link) => link.id);
+
+export default function App() {
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [location.pathname]);
+    const hashId = window.location.hash.replace(/^#/, '');
+    const pathId = window.location.pathname.replace(/^\/+|\/+$/g, '');
+    const targetId = SECTION_IDS.includes(hashId)
+      ? hashId
+      : SECTION_IDS.includes(pathId)
+        ? pathId
+        : '';
+
+    if (targetId && targetId !== 'home') {
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        setActiveSection(targetId);
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    let ticking = false;
+
+    const updateActiveSection = () => {
+      ticking = false;
+      const offset = 140;
+      const reachedBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+
+      if (reachedBottom) {
+        setActiveSection(SECTION_IDS[SECTION_IDS.length - 1]);
+        return;
+      }
+
+      let current = SECTION_IDS[0];
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= offset) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    updateActiveSection();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const items = document.querySelectorAll('[data-reveal]');
@@ -44,29 +87,15 @@ function PageContent() {
 
     items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
-  }, [location.pathname]);
+  }, []);
 
   return (
-    <main>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/skills" element={<Skills />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/education" element={<Education />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<Home />} />
-      </Routes>
-    </main>
-  );
-}
-
-export default function App() {
-  return (
-    <BrowserRouter>
-      <Header />
-      <PageContent />
-      <Footer />
-    </BrowserRouter>
+    <>
+      <Header activeSection={activeSection} onNavigate={setActiveSection} />
+      <main>
+        <Home />
+      </main>
+      <Footer activeSection={activeSection} onNavigate={setActiveSection} />
+    </>
   );
 }

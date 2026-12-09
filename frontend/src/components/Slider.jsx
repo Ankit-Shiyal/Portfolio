@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import Icon from './Icon';
-import myPhoto from '../assets/images/my-photo.png';
+import myPhoto from '../assets/images/my-photo.jpg';
 
 const TITLES = ['Full Stack Web Developer', 'MERN Stack Developer'];
 
@@ -80,10 +79,10 @@ export default function Slider() {
               <Icon name="download" className="icon-sm icon-bounce" />
               Download Resume
             </a>
-            <Link to="/contact" className="btn btn-hire">
+            <a href="#contact" className="btn btn-hire">
               <Icon name="mail" className="icon-sm" />
               Hire Me
-            </Link>
+            </a>
           </div>
 
           <div className="hero-social anim-item" style={{ animationDelay: '0.8s' }}>
@@ -116,18 +115,22 @@ export default function Slider() {
         </div>
 
         <div className="hero-photo anim-photo" style={{ animationDelay: '0.3s' }}>
-          <div className="hero-photo-glow"></div>
           <div className="hero-photo-inner">
             <img src={myPhoto} alt="Ankit Shiyal" loading="lazy" />
           </div>
         </div>
       </div>
 
-      <div className="hero-scroll anim-fade" style={{ animationDelay: '1.5s' }}>
+      <a
+        href="#what-i-do"
+        className="hero-scroll anim-fade"
+        style={{ animationDelay: '1.5s' }}
+        aria-label="Scroll down"
+      >
         <div className="hero-scroll-inner">
           <Icon name="chevron-down" className="icon-md" />
         </div>
-      </div>
+      </a>
     </section>
   );
 }

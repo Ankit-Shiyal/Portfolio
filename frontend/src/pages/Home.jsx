@@ -1,8 +1,10 @@
-import { Link } from 'react-router-dom';
 import Slider from '../components/Slider';
 import Icon from '../components/Icon';
-import ProjectCard from '../components/ProjectCard';
-import { PROJECTS } from '../data/projects';
+import About from './About';
+import Skills from './Skills';
+import Work from '../components/Work';
+import Education from './Education';
+import Contact from '../components/Contact';
 
 const CORE_TECH = [
   'HTML',
@@ -33,14 +35,12 @@ const SERVICES = [
   },
 ];
 
-const FEATURED = PROJECTS.slice(0, 3);
-
 export default function Home() {
   return (
     <>
       <Slider />
 
-      <section className="section home-section">
+      <section id="what-i-do" className="section home-section">
         <div className="site-container">
           <div className="section-head" data-reveal data-reveal-up>
             <h2 className="section-heading">
@@ -89,41 +89,19 @@ export default function Home() {
           </div>
 
           <div className="home-cta">
-            <Link to="/about" className="btn-outline-grad">
+            <a href="#about" className="btn-outline-grad">
               More About Me
               <Icon name="arrow-right" className="icon-xs" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="section home-section">
-        <div className="site-container">
-          <div className="section-head" data-reveal data-reveal-up>
-            <h2 className="section-heading">
-              Featured <span className="gradient-text">Projects</span>
-            </h2>
-            <div className="section-line"></div>
-            <p className="section-sub">
-              A few projects from my portfolio that show how I build for the
-              frontend and the backend.
-            </p>
-          </div>
-
-          <div className="row g-4 justify-content-center">
-            {FEATURED.map((project, idx) => (
-              <ProjectCard key={project.title} project={project} index={idx} />
-            ))}
-          </div>
-
-          <div className="home-cta">
-            <Link to="/projects" className="btn btn-hire">
-              View All Projects
-              <Icon name="arrow-right" className="icon-xs" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <About />
+      <Skills />
+      <Work />
+      <Education />
+      <Contact />
     </>
   );
 }

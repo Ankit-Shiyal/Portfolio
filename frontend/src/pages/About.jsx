@@ -183,7 +183,9 @@ export default function About() {
               style={{ '--reveal-delay': `${0.1 + idx * 0.1}s` }}
             >
               <div className="approach-card w-100">
-                <Icon name={item.icon} className="icon-md approach-icon" />
+                <span className="approach-icon">
+                  <Icon name={item.icon} className="icon-sm" />
+                </span>
                 <h4 className="approach-title">{item.title}</h4>
                 <p className="approach-desc">{item.desc}</p>
               </div>

@@ -1,14 +1,5 @@
-import { Link, NavLink } from 'react-router-dom';
 import Icon from './Icon';
-
-const NAV_LINKS = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/about', label: 'About' },
-  { to: '/skills', label: 'Skills' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/education', label: 'Education' },
-  { to: '/contact', label: 'Contact' },
-];
+import { NAV_LINKS } from '../data/navigation';
 
 const SERVICES = [
   'Frontend Development',
@@ -17,11 +8,12 @@ const SERVICES = [
   'Web Application Development',
 ];
 
-export default function Footer() {
+export default function Footer({ activeSection = 'home', onNavigate }) {
   const year = new Date().getFullYear();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (onNavigate) onNavigate('home');
   };
 
   return (
@@ -29,13 +21,14 @@ export default function Footer() {
       <div className="site-container">
         <div className="footer-grid">
           <div className="footer-col">
-            <Link
-              to="/"
+            <a
+              href="#home"
               className="footer-logo gradient-text"
               aria-label="Ankit Shiyal - Home"
+              onClick={() => onNavigate && onNavigate('home')}
             >
               {'<AS />'}
-            </Link>
+            </a>
             <h3 className="footer-name">Ankit Shiyal</h3>
             <p className="footer-desc">
               Full Stack Web Developer passionate about building responsive and
@@ -68,16 +61,16 @@ export default function Footer() {
             <h4 className="footer-heading">Quick Links</h4>
             <ul className="footer-list">
               {NAV_LINKS.map((link) => (
-                <li key={link.to}>
-                  <NavLink
-                    to={link.to}
-                    end={link.end}
-                    className={({ isActive }) =>
-                      `footer-link${isActive ? ' active' : ''}`
-                    }
+                <li key={link.id}>
+                  <a
+                    href={link.href}
+                    className={`footer-link${
+                      activeSection === link.id ? ' active' : ''
+                    }`}
+                    onClick={() => onNavigate && onNavigate(link.id)}
                   >
                     {link.label}
-                  </NavLink>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -108,10 +101,14 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-            <Link to="/contact" className="footer-contact-btn">
+            <a
+              href="#contact"
+              className="footer-contact-btn"
+              onClick={() => onNavigate && onNavigate('contact')}
+            >
               Contact Me
               <Icon name="arrow-right" className="icon-xs" />
-            </Link>
+            </a>
           </div>
         </div>
 
